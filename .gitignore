@@ -1,0 +1,15 @@
+# Wrangler 로컬 개발 상태와 로그
+.wrangler/
+
+# Node 의존성
+node_modules/
+
+# 로컬 비밀값
+.dev.vars
+.env
+.env.*
+!.env.example
+
+# 운영체제·편집기 파일
+.DS_Store
+Thumbs.db

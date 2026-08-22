@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreightGuard | 운임 검증</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">FreightGuard <span>운임 사전 검증</span></div>
+    <nav aria-label="주요 메뉴">
+      <a href="./index.html" class="active" aria-current="page">운임 검증</a>
+      <a href="./rates.html">기준 운임 관리</a>
+      <a href="./result.html">검증 결과</a>
+    </nav>
+  </header>
+
+  <main class="page-container">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">FREIGHT AUDIT</p>
+        <h1>운임 검증</h1>
+        <p>고객에게 전달하거나 청구하기 전 기준 운임과 입력 운임을 비교합니다.</p>
+      </div>
+    </div>
+
+    <form id="validation-form">
+      <section class="panel" aria-labelledby="shipment-title">
+        <div class="panel-heading"><h2 id="shipment-title">Shipment Information</h2></div>
+        <div class="form-grid shipment-grid">
+          <label>Customer<input name="customer" required list="customer-options"></label>
+          <label>BL No.<input name="bl_no" autocomplete="off"></label>
+          <label>POL<input name="pol" required list="pol-options"></label>
+          <label>POD<input name="pod" required list="pod-options"></label>
+          <label>Container Type<input name="container_type" required list="container-options"></label>
+          <label>기준일자<input name="base_date" required type="date"></label>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="charge-title">
+        <div class="panel-heading">
+          <div><h2 id="charge-title">Charge Information</h2><p class="panel-help">금액은 같은 통화끼리만 Total에 합산됩니다.</p></div>
+          <button type="button" class="button button-secondary" id="add-charge">+ Charge 추가</button>
+        </div>
+        <div class="table-wrap">
+          <table class="charge-table">
+            <thead><tr><th>Charge</th><th>Currency</th><th class="number">Amount</th><th aria-label="행 삭제"></th></tr></thead>
+            <tbody id="charge-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel total-panel" aria-labelledby="total-title">
+        <div><h2 id="total-title">Total <span>선택 입력</span></h2><p class="panel-help">입력하지 않으면 Total 검증을 생략합니다.</p></div>
+        <div class="total-inputs">
+          <label>통화<input name="total_currency" value="USD" maxlength="3"></label>
+          <label>입력 Total<input name="input_total" type="number" min="0" step="0.01"></label>
+        </div>
+      </section>
+
+      <div class="submit-bar">
+        <p id="validation-feedback" class="feedback" role="status"></p>
+        <button type="submit" class="button button-primary button-large" id="validate-button">운임 검증하기</button>
+      </div>
+    </form>
+
+    <section id="inline-result" class="is-hidden" aria-live="polite"></section>
+  </main>
+
+  <datalist id="customer-options"></datalist>
+  <datalist id="pol-options"></datalist>
+  <datalist id="pod-options"></datalist>
+  <datalist id="container-options"></datalist>
+  <datalist id="charge-options"></datalist>
+  <script type="module" src="./js/validate.js"></script>
+</body>
+</html>

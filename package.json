@@ -1,0 +1,13 @@
+{
+  "name": "freightguard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "포워더 운임 사전 검증 서비스",
+  "scripts": {
+    "dev": "wrangler pages dev public --d1 DB=freightguard",
+    "deploy": "wrangler pages deploy public"
+  },
+  "devDependencies": {
+    "wrangler": "^4.125.0"
+  }
+}

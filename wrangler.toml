@@ -1,0 +1,8 @@
+name = "freightguard"
+compatibility_date = "2026-08-22"
+pages_build_output_dir = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "freightguard"
+database_id = "50a44496-4280-49af-a91c-f2f969f88c11"
