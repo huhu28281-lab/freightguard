@@ -6,6 +6,9 @@ const cancelEdit = document.querySelector('#cancel-edit');
 const feedback = document.querySelector('#form-feedback');
 const ratesBody = document.querySelector('#rates-body');
 const historyBody = document.querySelector('#history-body');
+const contractOcrButton = document.querySelector('#contract-ocr-button');
+const contractOcrFeedback = document.querySelector('#contract-ocr-feedback');
+const contractOcrPreview = document.querySelector('#contract-ocr-preview');
 let editingId = null;
 let currentRates = [];
 
@@ -17,6 +20,44 @@ function setFeedback(message, isError = false) {
 function formData() {
   const data = Object.fromEntries(new FormData(rateForm));
   return { ...data, required: rateForm.elements.required.checked };
+}
+
+async function runContractOcr() {
+  const file = document.querySelector('input[name="contract_pdf"]').files[0];
+  if (!file) {
+    contractOcrFeedback.textContent = '분석할 계약서 PDF를 선택해 주세요.';
+    contractOcrFeedback.classList.add('feedback-error');
+    return;
+  }
+
+  contractOcrButton.disabled = true;
+  contractOcrFeedback.classList.remove('feedback-error');
+  contractOcrFeedback.textContent = '계약서에서 운임 정보를 추출하고 있습니다…';
+  try {
+    const upload = new FormData();
+    upload.append('file', file);
+    const response = await fetch('/api/ocr', { method: 'POST', body: upload });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || '계약서 OCR 처리에 실패했습니다.');
+
+    const [rate] = data.charges;
+    if (rate) {
+      rateForm.elements.charge_name.value = rate.charge_name;
+      rateForm.elements.currency.value = rate.currency;
+      rateForm.elements.rate.value = rate.amount;
+      contractOcrFeedback.textContent = `첫 번째 운임 항목(${rate.charge_name})을 등록 양식에 반영했습니다. ${data.notice}`;
+      window.scrollTo({ top: rateForm.getBoundingClientRect().top + window.scrollY - 20, behavior: 'smooth' });
+    } else {
+      contractOcrFeedback.textContent = `자동으로 인식한 운임 행이 없습니다. OCR 원문을 확인해 직접 입력해 주세요. ${data.notice}`;
+    }
+    contractOcrPreview.querySelector('pre').textContent = data.extracted_text || '추출된 텍스트가 없습니다.';
+    contractOcrPreview.classList.remove('is-hidden');
+  } catch (error) {
+    contractOcrFeedback.textContent = error.message;
+    contractOcrFeedback.classList.add('feedback-error');
+  } finally {
+    contractOcrButton.disabled = false;
+  }
 }
 
 function resetForm() {
@@ -98,6 +139,7 @@ rateForm.addEventListener('submit', async (event) => {
 });
 
 cancelEdit.addEventListener('click', resetForm);
+contractOcrButton.addEventListener('click', runContractOcr);
 
 document.querySelector('#rate-filters').addEventListener('submit', async (event) => {
   event.preventDefault();

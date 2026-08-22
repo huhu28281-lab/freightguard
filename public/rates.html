@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FreightGuard | 기준 운임 관리</title>
-  <link rel="stylesheet" href="./css/style.css?v=ocr-01">
+  <link rel="stylesheet" href="./css/style.css?v=contract-ocr-01">
 </head>
 <body>
   <header class="site-header">
@@ -24,6 +24,21 @@
         <p>등록된 계약 운임을 관리합니다. 저장되는 문자열은 공백과 대소문자를 정리합니다.</p>
       </div>
     </div>
+
+    <section class="panel ocr-panel" aria-labelledby="contract-ocr-title">
+      <div class="panel-heading">
+        <div>
+          <h2 id="contract-ocr-title">계약서 PDF OCR</h2>
+          <p class="panel-help">계약서에서 추출한 첫 운임 항목을 아래 기준 운임 등록 양식의 초안으로 반영합니다. PDF 원본은 저장하지 않습니다.</p>
+        </div>
+        <div class="ocr-controls">
+          <input name="contract_pdf" accept="application/pdf,.pdf" type="file">
+          <button type="button" class="button button-secondary" id="contract-ocr-button">계약서 분석하기</button>
+        </div>
+      </div>
+      <p id="contract-ocr-feedback" class="feedback" role="status"></p>
+      <details id="contract-ocr-preview" class="ocr-preview is-hidden"><summary>OCR 원문 미리보기</summary><pre></pre></details>
+    </section>
 
     <section class="panel" aria-labelledby="rate-form-title">
       <div class="panel-heading">
