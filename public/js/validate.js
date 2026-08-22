@@ -6,6 +6,9 @@ const chargeBody = document.querySelector('#charge-body');
 const feedback = document.querySelector('#validation-feedback');
 const validateButton = document.querySelector('#validate-button');
 const resultContainer = document.querySelector('#inline-result');
+const ocrButton = document.querySelector('#ocr-button');
+const ocrFeedback = document.querySelector('#ocr-feedback');
+const ocrPreview = document.querySelector('#ocr-preview');
 let lastPayload = null;
 
 function kstDate() {
@@ -41,6 +44,39 @@ function getPayload() {
     container_type: data.get('container_type'), base_date: data.get('base_date'),
     input_total: data.get('input_total'), total_currency: data.get('total_currency'), charges,
   };
+}
+
+async function runOcr() {
+  const file = form.elements.invoice_pdf.files[0];
+  if (!file) {
+    ocrFeedback.textContent = '분석할 PDF 파일을 선택해 주세요.';
+    ocrFeedback.classList.add('feedback-error');
+    return;
+  }
+  ocrButton.disabled = true;
+  ocrFeedback.classList.remove('feedback-error');
+  ocrFeedback.textContent = 'PDF에서 운임 정보를 추출하고 있습니다…';
+  try {
+    const upload = new FormData();
+    upload.append('file', file);
+    const response = await fetch('/api/ocr', { method: 'POST', body: upload });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'OCR 처리에 실패했습니다.');
+    if (data.charges.length > 0) {
+      chargeBody.replaceChildren();
+      data.charges.forEach(addCharge);
+      ocrFeedback.textContent = `${data.charges.length}건의 Charge 초안을 반영했습니다. ${data.notice}`;
+    } else {
+      ocrFeedback.textContent = `Charge 행을 자동으로 찾지 못했습니다. ${data.notice}`;
+    }
+    ocrPreview.querySelector('pre').textContent = data.extracted_text || '추출된 텍스트가 없습니다.';
+    ocrPreview.classList.remove('is-hidden');
+  } catch (error) {
+    ocrFeedback.textContent = error.message;
+    ocrFeedback.classList.add('feedback-error');
+  } finally {
+    ocrButton.disabled = false;
+  }
 }
 
 function renderResult(result) {
@@ -79,6 +115,7 @@ async function loadAutocomplete() {
 }
 
 document.querySelector('#add-charge').addEventListener('click', () => addCharge());
+ocrButton.addEventListener('click', runOcr);
 chargeBody.addEventListener('click', (event) => {
   const button = event.target.closest('.remove-charge');
   if (!button) return;

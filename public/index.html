@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FreightGuard | 운임 검증</title>
-  <link rel="stylesheet" href="./css/style.css?v=design-02">
+  <link rel="stylesheet" href="./css/style.css?v=ocr-01">
 </head>
 <body>
   <header class="site-header">
@@ -36,6 +36,15 @@
           <label>Container Type<input name="container_type" required list="container-options"></label>
           <label>기준일자<input name="base_date" required type="date"></label>
         </div>
+      </section>
+
+      <section class="panel ocr-panel" aria-labelledby="ocr-title">
+        <div class="panel-heading">
+          <div><h2 id="ocr-title">청구서 PDF OCR</h2><p class="panel-help">PDF는 OCR 처리 후 저장하지 않습니다. 추출된 운임은 아래 Charge 입력표의 초안으로만 반영됩니다.</p></div>
+          <div class="ocr-controls"><input name="invoice_pdf" accept="application/pdf,.pdf" type="file"><button type="button" class="button button-secondary" id="ocr-button">PDF 분석하기</button></div>
+        </div>
+        <p id="ocr-feedback" class="feedback" role="status"></p>
+        <details id="ocr-preview" class="ocr-preview is-hidden"><summary>OCR 원문 미리보기</summary><pre></pre></details>
       </section>
 
       <section class="panel" aria-labelledby="charge-title">
