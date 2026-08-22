@@ -3,29 +3,51 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FreightGuard | 운임 검증</title>
-  <link rel="stylesheet" href="./css/style.css?v=contract-ocr-01">
+  <title>FreightGuard | 운임 검증 홈</title>
+  <link rel="stylesheet" href="./css/style.css?v=home-01">
 </head>
 <body>
   <header class="site-header">
     <div class="brand">FreightGuard <span>운임 사전 검증</span></div>
     <nav aria-label="주요 메뉴">
-      <a href="./index.html" class="active" aria-current="page">운임 검증</a>
+      <a href="./index.html" class="active" aria-current="page">홈</a>
+      <a href="#validation-start">운임 검증</a>
       <a href="./rates.html">기준 운임 관리</a>
       <a href="./result.html">검증 결과</a>
     </nav>
   </header>
 
   <main class="page-container">
-    <div class="page-heading">
+    <div class="home-hero">
       <div>
-        <p class="eyebrow">FREIGHT AUDIT</p>
-        <h1>운임 검증</h1>
-        <p>고객에게 전달하거나 청구하기 전 기준 운임과 입력 운임을 비교합니다.</p>
+        <p class="eyebrow">FREIGHT OPERATIONS CENTER</p>
+        <h1>운임 검증을<br>더 빠르고 확실하게.</h1>
+        <p>계약 운임과 청구서를 비교하고, 차이가 나는 비용을 고객 전달 전에 확인하세요.</p>
+        <div class="hero-actions">
+          <a class="button button-primary button-large" href="#validation-start">새 운임 검증</a>
+          <a class="button button-secondary button-large" href="./rates.html">기준 운임 관리</a>
+        </div>
       </div>
+      <div class="hero-orb" aria-hidden="true"><span>FG</span><small>VERIFY</small></div>
     </div>
 
-    <form id="validation-form">
+    <section class="home-overview" aria-label="운영 현황">
+      <article class="overview-card"><span>등록 기준 운임</span><strong id="home-rate-count">—</strong><small>현재 관리 중인 계약 운임</small></article>
+      <article class="overview-card"><span>최근 검증</span><strong id="home-validation-count">—</strong><small>검증 이력 기준</small></article>
+      <article class="overview-card overview-card-highlight"><span>빠른 시작</span><strong>PDF OCR</strong><small>청구서·계약서에서 운임 초안 추출</small></article>
+    </section>
+
+    <section class="quick-actions" aria-labelledby="quick-action-title">
+      <div class="section-kicker"><p class="eyebrow">QUICK START</p><h2 id="quick-action-title">무엇을 하시겠어요?</h2></div>
+      <div class="quick-action-grid">
+        <a class="quick-action-card" href="#validation-start"><span class="quick-icon">01</span><strong>청구서 운임 검증</strong><p>PDF OCR 또는 직접 입력으로 고객 청구 전 차이를 확인합니다.</p><em>검증 시작 →</em></a>
+        <a class="quick-action-card" href="./rates.html"><span class="quick-icon">02</span><strong>계약 운임 등록</strong><p>계약서 OCR로 기준 운임을 빠르게 등록하고 관리합니다.</p><em>기준 운임 관리 →</em></a>
+        <a class="quick-action-card" href="./result.html"><span class="quick-icon">03</span><strong>검증 결과 확인</strong><p>저장된 검증 결과와 경고 항목을 다시 살펴봅니다.</p><em>결과 보기 →</em></a>
+      </div>
+    </section>
+
+    <form id="validation-form" class="validation-workspace">
+      <div class="workspace-title" id="validation-start"><p class="eyebrow">NEW AUDIT</p><h2>새 운임 검증</h2><p>청구서 파일을 분석하거나 운임을 직접 입력해 검증을 시작하세요.</p></div>
       <section class="panel" aria-labelledby="shipment-title">
         <div class="panel-heading"><h2 id="shipment-title">Shipment Information</h2></div>
         <div class="form-grid shipment-grid">
@@ -83,5 +105,6 @@
   <datalist id="container-options"></datalist>
   <datalist id="charge-options"></datalist>
   <script type="module" src="./js/validate.js"></script>
+  <script type="module" src="./js/home-dashboard.js"></script>
 </body>
 </html>
