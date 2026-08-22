@@ -32,6 +32,15 @@ npx wrangler pages dev public
 4. `wrangler.toml`에 실제 D1 `database_id`가 반영되었는지 확인합니다.
 5. `main` 브랜치에 push하면 동일한 Pages URL에 최신 버전이 반영됩니다.
 
+### GitHub Actions 자동 배포
+
+`.github/workflows/deploy-pages.yml`은 `main` 브랜치 push와 수동 실행 시 Cloudflare Pages에 배포합니다. 처음 한 번만 GitHub 저장소의 **Settings** → **Secrets and variables** → **Actions**에서 아래 Repository secret 두 개를 추가합니다.
+
+- `CLOUDFLARE_API_TOKEN`: Account 권한에서 **Cloudflare Pages: Edit** 권한을 가진 API Token
+- `CLOUDFLARE_ACCOUNT_ID`: Cloudflare Account ID
+
+토큰 값은 코드나 Git 커밋에 저장하지 않습니다. Secret을 등록한 후 Actions 탭에서 **Cloudflare Pages 배포** 워크플로를 수동 실행하거나 `main`에 다음 변경을 push하면 됩니다.
+
 ## Cloudflare Access 설정
 
 계약 운임은 대외비이므로 Pages 프로젝트 전체를 Cloudflare Access로 보호합니다. 애플리케이션에는 별도 인증 기능을 구현하지 않습니다.
